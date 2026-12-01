@@ -60,7 +60,7 @@ export async function criarRegistro(codigo, registro) {
  * familia_listar_registros(p_codigo, p_limite, p_deslocamento)
  *   -> { ok, registros: [{ id, ocorrido_em, antecedente, comportamento,
  *                          intervencao, consequencia, criado_em }] }
- * (Ainda não usada por nenhuma tela.)
+ * (Usada por features/historico.)
  */
 export function listarRegistros(codigo, { limite = 50, deslocamento = 0 } = {}) {
   return chamar("familia_listar_registros", {

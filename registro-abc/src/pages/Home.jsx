@@ -5,7 +5,7 @@ import BrandSignature from "../components/brand/BrandSignature.jsx";
 import { APP_NAME, APP_TAGLINE, ABC_COMPONENTS } from "../config/app.js";
 import "./Home.css";
 
-export default function Home({ onNovoRegistro }) {
+export default function Home({ onNovoRegistro, onConsultarHistorico }) {
   return (
     <AppLayout footer={<BrandSignature />}>
       <section className="home__intro">
@@ -33,8 +33,7 @@ export default function Home({ onNovoRegistro }) {
 
       <div className="home__action">
         <Button onClick={onNovoRegistro}>Novo registro</Button>
-        <Button variant="secondary" disabled>Consultar histórico</Button>
-        <p className="home__note">A consulta ao histórico estará disponível nas próximas etapas.</p>
+        <Button variant="secondary" onClick={onConsultarHistorico}>Consultar histórico</Button>
       </div>
     </AppLayout>
   );
