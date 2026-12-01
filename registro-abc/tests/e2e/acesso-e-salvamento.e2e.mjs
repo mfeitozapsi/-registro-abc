@@ -43,7 +43,8 @@ test("código VÁLIDO: libera o formulário e remove o código da barra de ender
     await abrirComLink(ap.pagina);
     await botao(ap.pagina, "Novo registro").waitFor();
     assert.equal(await botao(ap.pagina, "Novo registro").isEnabled(), true);
-    assert.equal(await botao(ap.pagina, "Consultar histórico").isDisabled(), true, "tela inicial deve ficar como antes");
+    assert.equal(await botao(ap.pagina, "Consultar histórico").isEnabled(), true, "histórico habilitado");
+    assert.equal(await ap.pagina.getByText(/estará disponível nas próximas etapas/).count(), 0, "frase de \"em breve\" removida");
     assert.equal(await ap.pagina.evaluate(() => location.hash), "");
     const validacoes = chamadasDe(ap.registro, "familia_validar_acesso");
     assert.equal(validacoes.length, 1, "uma única validação (mesmo com StrictMode)");

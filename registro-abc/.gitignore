@@ -1,0 +1,9 @@
+
+# Dependências e arquivos gerados
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/

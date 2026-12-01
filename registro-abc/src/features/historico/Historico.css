@@ -1,0 +1,37 @@
+/* Histórico: mesmos tokens e padrões do restante do app (paleta oficial). */
+.historico__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Cada registro da lista é um cartão tocável */
+.historico__item {
+  width: 100%;
+  min-height: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--espaco-2) var(--espaco-3);
+  background: var(--fundo-suave);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.historico__data { font-weight: 600; color: var(--texto-forte); }
+.historico__resumo { overflow-wrap: anywhere; }
+.historico__resumo--vazio, .historico__texto--vazio { font-style: italic; }
+
+/* Detalhe */
+.historico__titulo-cartao { font-size: 1.0625rem; font-family: var(--fonte-texto); margin-bottom: 0.5rem; }
+/* Preserva exatamente as quebras de linha e os espaços digitados */
+.historico__texto { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.historico__status { text-align: center; }
+.historico__aviso {
+  background: var(--fundo-suave);
+  border: 1px solid var(--apoio);
+  border-left: 6px solid var(--apoio);
+  border-radius: var(--raio-cartao);
+  padding: var(--espaco-2) var(--espaco-3);
+  color: var(--texto-forte);
+}

@@ -51,8 +51,9 @@ export async function iniciarAmbiente() {
   const navegador = await chromium.launch();
 
   /** Abre um aparelho novo (armazenamento limpo). "rpc(nome, params)" devolve { data, error }. */
-  async function novoAparelho(rpc) {
-    const contexto = await navegador.newContext({ viewport: { width: 390, height: 844 } });
+  async function novoAparelho(rpc, opcoes = {}) {
+    // opcoes: ex. { timezoneId: "America/Sao_Paulo" } para simular o fuso do aparelho
+    const contexto = await navegador.newContext({ viewport: { width: 390, height: 844 }, ...opcoes });
     const pagina = await contexto.newPage();
     const registro = { chamadas: [], console: [], erros: [] };
     pagina.on("console", (m) => registro.console.push(m.text()));
