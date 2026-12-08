@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "verificar:supabase": "node scripts/verificar-conexao.mjs",
     "test": "node --test",
-    "test:e2e": "node --test tests/e2e/acesso-e-salvamento.e2e.mjs"
+    "test:e2e": "node --test tests/e2e/acesso-e-salvamento.e2e.mjs tests/e2e/historico.e2e.mjs tests/e2e/admin.e2e.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

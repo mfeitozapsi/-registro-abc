@@ -11,3 +11,10 @@ diretamente: passam por aqui.
 Usadas por `features/acesso` (validação do link) e `features/registros` (salvamento).
 `listarRegistros` ainda não é usada por nenhuma tela. O painel do psicólogo
 (funções `admin_*`) será adicionado em etapa futura.
+
+## Área administrativa
+- `supabaseAdmin.js`: cliente SEPARADO do admin (sessão em sessionStorage, chave própria),
+  criado só ao abrir `#/admin`.
+- `adminApi.js`: login, logout, `eh_admin`, listagens (colunas explícitas, sem `token_hash`),
+  `admin_criar_familia`, `admin_substituir_link`, `admin_revogar_link` e ativar/desativar.
+- `adminErros.js`: traduz erros do Supabase em códigos simples (sem detalhes técnicos).

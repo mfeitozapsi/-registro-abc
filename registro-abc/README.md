@@ -6,7 +6,8 @@ registrarem situações do cotidiano, em quatro partes: **Antecedente**,
 
 > **Situação atual:** formulário de registro em 5 etapas com ajuda contextual,
 > tela de revisão, acesso das famílias por link exclusivo e salvamento real no
-> Supabase. Ainda não há histórico, painel do psicólogo nem exportação.
+> Supabase, consulta ao histórico de registros e painel do psicólogo. Ainda não há
+> exportação.
 
 ## Tecnologias
 
@@ -55,7 +56,7 @@ registro-abc/
 │   │   └── registros/    formulário em 5 etapas (RegistroForm, RegistroRevisao, steps.js)
 │   ├── pages/Home.jsx    tela inicial
 │   ├── services/         conexão com o Supabase (supabaseClient, familiaApi, seguranca)
-│   │   (acesso/ dentro de features: leitura do link, validação e tela de acesso)
+│   │   (features/acesso: link e validação | features/historico: histórico | features/admin: painel)
 │   └── styles/           tokens.css (paleta) e base.css
 └── index.html
 ```
@@ -106,11 +107,49 @@ Resultado esperado: `✓ Conexão OK. O servidor respondeu "link_invalido"...`.
 - Atenção: em aparelho **compartilhado**, quem abrir o app nele terá o acesso da
   família. Para encerrar um acesso, o psicólogo revoga/substitui o link.
 
+## Histórico de registros
+
+"Consultar histórico" (tela inicial) lista os registros da família, do mais recente
+para o mais antigo, com data e horário no fuso do aparelho e um resumo de até 100
+caracteres do comportamento. Tocar em um registro abre o detalhe, que exibe os
+quatro campos **exatamente como foram enviados** (sem cortar, corrigir ou
+reformatar). "Carregar mais registros" busca as páginas seguintes (50 por vez).
+
+- Usa apenas `familia_listar_registros` (via `src/services/familiaApi.js`); o
+  servidor identifica a família pelo código de acesso. Somente leitura.
+- Os registros ficam só na memória da tela; nada é gravado no aparelho.
+- Código em `src/features/historico/`.
+
+## Painel do psicólogo (`#/admin`)
+
+Área administrativa em `https://SEU-SITE/#/admin` (as famílias usam `#/f/<código>`).
+
+- **Login:** e-mail e senha (Supabase Auth). Não há cadastro público: a conta é criada
+  por você no painel do Supabase (`supabase/manual/criar_admin.sql`).
+- **Permissão:** conferida **no servidor** (RPC `eh_admin`, políticas RLS e funções
+  `admin_*`). Contas comuns não veem nada, mesmo ignorando a interface.
+- **Sessão:** guardada em `sessionStorage` (própria do painel), com chave
+  `registro-abc-admin-auth`. Sobrevive a recarregar a página e é apagada ao fechar a
+  aba. O cliente do painel é separado do cliente das famílias, que continua sem sessão.
+- **O que faz:** lista famílias (apelido, cadastro, ativa/inativa, situação do link e
+  último uso); cadastra família; substitui e revoga links; ativa e desativa famílias.
+- **Link de acesso:** exibido **uma única vez** (o banco só guarda o hash). Fica só na
+  memória da janela: não vai para localStorage, sessionStorage nem logs.
+- **Nunca** consulta `token_hash`. Não usa `service_role`.
+
+**Configuração necessária** (além das variáveis do Supabase):
+1. `VITE_URL_PUBLICA_APP` = endereço de **produção** do app (ex.: `https://registro-abc.vercel.app`).
+   Os links das famílias são montados com ele, nunca com o endereço da página aberta.
+   Na **Vercel**, defina o mesmo valor em *Production*, *Preview* e *Development*.
+2. No Supabase, em Authentication, mantenha **desativado** o cadastro público de usuários.
+3. Crie o usuário administrador e execute `supabase/manual/criar_admin.sql`.
+4. Recomendado: ativar a verificação em dois passos e, depois, `supabase/opcional/exigir_mfa_admin.sql`.
+
 ## Testes
 
 ```bash
-npm test            # 34 testes unitários (sem rede, sem dependências extras)
-npm run test:e2e    # 18 testes de interface em navegador real (Chromium)
+npm test            # 80 testes unitários (sem rede, sem dependências extras)
+npm run test:e2e    # 64 testes de interface em navegador real (Chromium)
 ```
 Os testes de interface precisam de `npm install` e de
 `npx playwright install chromium`. Todos usam um Supabase **falso** e códigos
